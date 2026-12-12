@@ -1,0 +1,83 @@
+{
+	"scopeName": "shader-indent.shaderlab-blocks",
+	"injectionSelector": "L:source.shaderlab -comment -string -meta.program -meta.properties -meta.tags -meta.stencil",
+	"patterns": [
+		{ "include": "#properties-block" },
+		{ "include": "#tags-block" },
+		{ "include": "#stencil-block" }
+	],
+	"repository": {
+		"properties-block": {
+			"name": "meta.properties.shaderlab",
+			"begin": "(?i)^\\s*(Properties)\\b",
+			"beginCaptures": { "1": { "name": "storage.type.shaderlab" } },
+			"end": "(?<=\\})",
+			"patterns": [
+				{ "include": "source.shaderlab#comments" },
+				{
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{ "include": "source.shaderlab#comments" },
+						{
+							"match": "(\\[)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+							"captures": { "2": { "name": "entity.other.attribute-name.shaderlab" } }
+						},
+						{
+							"match": "(?:^|(?<=\\]))\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+							"captures": { "1": { "name": "variable.other.property.shaderlab" } }
+						},
+						{
+							"name": "support.type.property-type.shaderlab",
+							"match": "(?i)\\b(2D|2DArray|3D|Cube|CubeArray|Color|Vector|Float|Range|Int|Integer|Rect|Any)\\b"
+						},
+						{ "include": "source.shaderlab#strings" },
+						{ "include": "source.shaderlab#numbers" }
+					]
+				}
+			]
+		},
+		"tags-block": {
+			"name": "meta.tags.shaderlab",
+			"begin": "(?i)^\\s*(Tags)\\b",
+			"beginCaptures": { "1": { "name": "storage.type.shaderlab" } },
+			"end": "(?<=\\})",
+			"patterns": [
+				{ "include": "source.shaderlab#comments" },
+				{
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{ "include": "source.shaderlab#comments" },
+						{ "include": "source.shaderlab#strings" }
+					]
+				}
+			]
+		},
+		"stencil-block": {
+			"name": "meta.stencil.shaderlab",
+			"begin": "(?i)^\\s*(Stencil)\\b",
+			"beginCaptures": { "1": { "name": "keyword.other.shaderlab" } },
+			"end": "(?<=\\})",
+			"patterns": [
+				{ "include": "source.shaderlab#comments" },
+				{
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{ "include": "source.shaderlab#comments" },
+						{
+							"name": "keyword.other.stencil.shaderlab",
+							"match": "(?i)\\b(Ref|ReadMask|WriteMask|Comp|CompFront|CompBack|Pass|PassFront|PassBack|Fail|FailFront|FailBack|ZFail|ZFailFront|ZFailBack)\\b"
+						},
+						{
+							"name": "constant.language.stencil.shaderlab",
+							"match": "(?i)\\b(Zero|Keep|Replace|IncrSat|DecrSat|Invert|IncrWrap|DecrWrap|Never|Less|Equal|LessEqual|Greater|NotEqual|GreaterEqual|Always)\\b"
+						},
+						{ "include": "source.shaderlab#numbers" }
+					]
+				}
+			]
+		}
+	}
+}

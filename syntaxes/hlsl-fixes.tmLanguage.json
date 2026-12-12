@@ -1,0 +1,39 @@
+{
+	"scopeName": "shader-indent.hlsl-fixes",
+	"injectionSelector": "L:source.hlsl -comment -string -meta.preprocessor, L:meta.embedded.block.hlsl -comment -string -meta.preprocessor",
+	"patterns": [
+		{ "include": "#include-pragma" },
+		{ "include": "#macro-calls" },
+		{ "include": "#swizzles" }
+	],
+	"repository": {
+		"include-pragma": {
+			"name": "meta.preprocessor.include.hlsl",
+			"begin": "(?i)^\\s*(#\\s*(?:include|pragma))\\b",
+			"beginCaptures": { "1": { "name": "keyword.control.directive.include.hlsl" } },
+			"end": "$",
+			"patterns": [
+				{ "include": "source.hlsl#comments" },
+				{
+					"name": "string.quoted.double.include.hlsl",
+					"match": "\"[^\"]*\""
+				},
+				{
+					"name": "string.quoted.other.lt-gt.include.hlsl",
+					"match": "<[^>]*>"
+				}
+			]
+		},
+		"macro-calls": {
+			"name": "support.function.macro.hlsl",
+			"match": "\\b(?:UNITY|unity)_[A-Za-z0-9_]+\\b(?=\\s*\\()"
+		},
+		"swizzles": {
+			"match": "(\\.)([rgba]{1,4}|[xyzw]{1,4})\\b",
+			"captures": {
+				"1": { "name": "punctuation.accessor.swizzle.hlsl" },
+				"2": { "name": "variable.other.member.swizzle.hlsl" }
+			}
+		}
+	}
+}
