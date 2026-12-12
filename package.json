@@ -1,0 +1,53 @@
+{
+	"name": "shader-indent",
+	"displayName": "Shader Indent",
+	"description": "Smart indent for GLSL and scope fixes for Unity Shader Tools, so shaders indent and colour like Visual Studio.",
+	"version": "1.0.0",
+	"publisher": "hoZer347",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/hoZer347/vscode-shader-indent"
+	},
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"extensionDependencies": [
+		"xiake-1.unity-shader-tools"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "glsl",
+				"configuration": "./glsl.language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"scopeName": "shader-indent.shaderlab-blocks",
+				"path": "./syntaxes/shaderlab-blocks.tmLanguage.json",
+				"injectTo": [
+					"source.shaderlab"
+				]
+			},
+			{
+				"scopeName": "shader-indent.hlsl-fixes",
+				"path": "./syntaxes/hlsl-fixes.tmLanguage.json",
+				"injectTo": [
+					"source.shaderlab",
+					"source.hlsl"
+				]
+			}
+		]
+	},
+	"scripts": {
+		"test": "node --test"
+	},
+	"devDependencies": {
+		"vscode-oniguruma": "^2.0.1",
+		"vscode-textmate": "^9.2.0"
+	}
+}
